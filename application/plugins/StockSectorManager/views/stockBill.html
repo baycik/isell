@@ -93,13 +93,13 @@
             font-size: 1.5em;
             white-space: nowrap;
             padding: 10px;
-            background-color: #000;
-            color: #fff;
         }
 
         .item-check {
             border: 2px solid #000;
-            padding: 10px;
+            display: inline-block;
+            width: 20px;
+            height: 20px;
         }
 
         .item-bottom-header {
@@ -208,16 +208,9 @@
 
             .item-qty {
                 font-weight: bold;
-                font-size: 1.5em;
+                font-size: 1.7em;
                 white-space: nowrap;
                 padding: 5px;
-                background: none;
-                color: #000;
-            }
-
-            .item-check {
-                border: 1px solid #000;
-                padding: 10px;
             }
         }
         @media (max-width: 10cm){/** 80mm*/
@@ -318,7 +311,10 @@
             <div class="item-top">
                 <div class="item-name"><div class="item-counter">{$counter+1}.</div> {$value->product_name} ({$value->product_unit})</div>
                 <div class="item-qty">{$value->product_quantity}</div>
-                <div class="item-check"></div>
+                <div style="text-align: right;">
+                    <div class="item-check">
+                    </div>
+                </div>
             </div>
         </div>
         {/loop}
