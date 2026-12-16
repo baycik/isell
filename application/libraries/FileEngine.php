@@ -169,7 +169,6 @@ class FileEngine {
                 $html = $style . $page;
                 $export_types = $this->export_types;
                 $show_controls = $this->show_controls;
-
                 $context = [
                     'user_data' => $this->user_data,
                     'export_types' => $this->export_types,
@@ -196,6 +195,7 @@ class FileEngine {
                 $context = [
                     'export_types' => $this->export_types,
                     'show_controls' => $this->show_controls,
+                    'page_orientation'=>$this->page_orientation,
                     'html' => $html,
                     'view' => $this->view
                 ];

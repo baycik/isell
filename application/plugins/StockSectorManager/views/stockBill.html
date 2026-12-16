@@ -1,5 +1,5 @@
 
-    <style>
+    <style type="text/css">
         .receipt-wrapper {
             width: 100%;
             padding: 10px;
@@ -68,41 +68,40 @@
         }
 
         .item-card {
-            border-bottom: 2px solid #000;
+            border-bottom: 1px solid #000;
             break-inside: avoid;
+            margin-top: 2px;
         }
         .item-card-header > div > div {
             padding: 2px 3px;
         }
 
-        .item-top {
+        .row-name {
             width:100%;
-            display: grid;
-            grid-template-columns: 8fr 1fr 1fr;
-            padding-top: 10px;
         }
         .item-name {
             text-align: left;
             word-break: break-word;
             font-size: 1.2em;
-            flex: 1;
         }
 
-        .item-qty {
+        .col-qty {
             font-weight: bold;
             font-size: 1.5em;
-            white-space: nowrap;
-            padding: 10px;
+            text-align: right;
         }
 
-        .item-check {
+        .col-check {
             border: 2px solid #000;
             display: inline-block;
-            width: 20px;
+            text-align: center;
+            padding: 2px;
+            font-weight: bold;
+            min-width: 20px;
             height: 20px;
         }
 
-        .item-bottom-header {
+        .row-sector-header {
             display: flex;
             color: #000;
             text-align: left;
@@ -115,33 +114,30 @@
             border-bottom:#000 solid 1px;
         }
 
-        .item-bottom {
+        .row-code {
             width:100%;
             display: grid;
-            grid-template-columns: 1fr 1fr 1fr 1fr;
+            grid-template-columns: 2fr 1fr 1fr 1fr;
             color: #000;
             text-align: left;
         }
 
-        .item-bottom > div {
-            padding: 2px 3px;
-        }
-        .item-counter{
-            display: inline-block;
-            font-weight: bold;
-            font-size: 1.2em;
+        .row-sector {
+            width:100%;
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr;
+            color: #000;
+            text-align: left;
+            padding-bottom: 5px;
         }
 
-        .col-order  { 
-            text-align: right;
-         }
-        .col-code   {
-            text-align: right;
-            font-size:1.2em;
-            font-weight: bold;
+
+        .col-counter{
+            display: inline-block;
         }
-        .col-stock  {
-            text-align: right;
+        .col-code   {
+            font-size:1.5em;
+            font-weight: bold;
         }
 
         .doc-footer {
@@ -173,7 +169,7 @@
             .item-card-header > div{
                 border: none;
             }
-            .item-card-header .item-top,.item-card-header .item-bottom{
+            .item-card-header .row-name,.item-card-header .row-sector{
                 background-color: lightskyblue;
                 
                 border-bottom:1px #000 solid;
@@ -185,11 +181,7 @@
             .item-card .col-sector{
                 font-size:0.8em;
             }
-            .item-top{
-                width: auto;
-                padding-top: 10px;
-            }
-            .item-bottom{
+            .row-sector{
                 width: auto;
                 background-color: #fff;
             }
@@ -203,37 +195,50 @@
                 flex: 1;
             }
 
-            .item-qty {
+            .col-qty {
                 font-weight: bold;
-                font-size: 1.7em;
-                white-space: nowrap;
-                padding: 5px;
-            }
-        }
-        @media (max-width: 10cm){/** 80mm*/
-            .receipt-wrapper {
-                font-size:0.9em;
-                width: 80mm;
-                margin:0;
-                padding: 0;
-            }
-            .item-card  > div > div{
-                --padding-top: 10px;
-            }
-            .item-name{
                 font-size: 1.5em;
-            }
-            .bill-card{
-                border-bottom: 3px dashed #000;
+                white-space: nowrap;
             }
             @page{
-                size: 80mm 297mm;
+                size: A4 portrait;
                 margin:0;
             }
         }
+        @media (max-width: 80mm){/** 80mm*/
+            .receipt-wrapper {
+                min-width: 100% !important;
+            }
+            .item-name{
+                font-size: 1.2em;
+            }
+            /* .bill-card{
+                border-bottom: 1px dashed #000;
+            } */
+            .col-check {
+                border: 1px solid #000;
+                display: inline-block;
+                min-width: 10px;
+                height: 10px;
+            }
+            html, body, .receipt-wrapper {
+                font-size: 7px;
+                width: 100% !important;
+                margin:0;
+                padding: 0;
+                min-width: 0 !important;
+                box-sizing: border-box !important;
+            }
+            @page{
+                size: 80mm 297mm portrait !important;
+                margin:0;
+            }
+        }
+                    @page{
+                size: 80mm 297mm portrait !important;
+                margin:0;
+            }
     </style>
-</head>
-<body>
 
 <div class="page receipt-wrapper">
 
@@ -269,49 +274,56 @@
 
     <div class="items-section">
         <div class="item-card-header">
-            <div class="item-bottom">
+            <div class="row-sector">
                 <div class="col-sector" title="Сектор">
                     <span class="lbl">Сектор</span>
-                </div>
-                <div class="col-code" title="Код">
-                    <span class="lbl">Код</span>
                 </div>
                 <div class="col-order" title="Заказ №">
                     <span class="lbl">Заказ №</span>
                 </div>
-                <div class="col-stock" title="Остаток">
+                <div title="Остаток">
                     <span class="lbl">Остаток</span>
                 </div>
             </div>
-            <div class="item-top">
+            <div class="row-code">
+                <div>Код</div>
+                <div>Единица</div>
+                <div class="col-qty">Кол.</div>
+                <div style="text-align: right;">✓</div>
+            </div>
+            <div>
                 <div class="item-name">Название</div>
-                <div>Количество</div>
-                <div>✓</div>
             </div>
         </div>
         {loop="$v->rows"}
         <div class="item-card">
-            <div class="item-bottom">
+            <div class="row-sector">
                 <div class="col-sector" title="Сектор">
                     {$value->product_sector}
-                </div>
-                <div class="col-code" title="Код">
-                    {$value->product_code}
                 </div>
                 <div class="col-order" title="Заказ №">
                     {$value->doc_num}
                 </div>
-                <div class="col-stock" title="Остаток">
+                <div style="text-align: right;">
                     {$value->product_leftover}
                 </div>
             </div>
-            <div class="item-top">
-                <div class="item-name"><div class="item-counter">{$counter+1}.</div> {$value->product_name} ({$value->product_unit})</div>
-                <div class="item-qty">{$value->product_quantity}</div>
-                <div style="text-align: right;">
-                    <div class="item-check">
-                    </div>
+            <div class="row-code">
+                <div title="Код" class="col-code">
+                    {$counter+1}.  {$value->product_code}
                 </div>
+                <div style="padding: 5px;">
+                    {$value->product_unit}
+                </div>
+                <div class="col-qty">
+                    {$value->product_quantity}
+                </div>
+                <div style="text-align: right;">
+                    <div class="col-check"></div>
+                </div>
+            </div>
+            <div class="row-name">
+                <div class="item-name"> {$value->product_name}</div>
             </div>
         </div>
         {/loop}

@@ -8,14 +8,11 @@
 	<?php if (($page_orientation ?? '') == 'landscape'): ?>
 		<style type="text/css">
 			@media screen {
-
-				.page,
-				table.sheet0 {
+				.page, table.sheet0 {
 					width: 297mm;
 					min-height: 210mm;
 				}
 			}
-
 			@media print {
 				@page {
 					size: A4 landscape;
@@ -23,18 +20,17 @@
 				}
 			}
 		</style>
+	<?php elseif(($page_orientation ?? '') == 'unset'): ?>
+
 	<?php else: ?>
 		<style type="text/css">
 			@media screen {
-
-				.page,
-				table.sheet0 {
+				.page, table.sheet0 {
 					width: min-content;
 					min-width: 210mm;
 					min-height: 297mm;
 				}
 			}
-
 			@media print {
 				@page {
 					size: A4 portrait;

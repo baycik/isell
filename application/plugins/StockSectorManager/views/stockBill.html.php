@@ -16,3 +16,6 @@
             }
         }
     }
+
+
+    $this->setPageOrientation('unset');
