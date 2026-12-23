@@ -200,6 +200,10 @@
                 font-size: 1.5em;
                 white-space: nowrap;
             }
+            .receipt-wrapper { 
+                padding: 10px;
+                min-height: 297mm;
+            }
             @page{
                 size: A4 portrait;
                 margin:0;
@@ -208,6 +212,7 @@
         @media (max-width: 80mm){/** 80mm*/
             .receipt-wrapper {
                 min-width: 100% !important;
+                padding: 1px;
             }
             .item-name{
                 font-size: 1.2em;
@@ -224,7 +229,6 @@
             html, body, .receipt-wrapper { 
                 width: 100% !important;
                 margin:0;
-                padding: 0;
                 min-width: 0 !important;
                 box-sizing: border-box !important;
             }
